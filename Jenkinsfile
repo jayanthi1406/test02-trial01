@@ -1,9 +1,10 @@
 
 pipeline {
     agent any
+
     tools {
-    maven 'maven3'
-}
+        maven 'maven3'
+    }
 
     stages {
         stage('SCM Synchronization') {
@@ -32,6 +33,15 @@ pipeline {
                 }
             }
         }
+
+        stage('SonarQube Analysis') {
+            steps {
+                echo 'Starting SonarQube analysis...'
+                withSonarQubeEnv('SonarQube-Local') {
+                    bat 'mvn sonar:sonar'
+                }
+            }
+        }
     }
 
     post {
@@ -43,4 +53,5 @@ pipeline {
         }
     }
 }
+
 // Testing GitHub webhook integration
